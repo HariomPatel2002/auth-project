@@ -1,5 +1,5 @@
 const transport = require("../middlewares/sendMail");
-const { signupSchema, signinSchema, acceptCodeSchema, acceptFPCodeSchema } = require("../middlewares/validator");
+const { signupSchema, signinSchema, acceptCodeSchema, acceptFPCodeSchema,changePasswordSchema } = require("../middlewares/validator");
 const User = require('../models/usersModel');
 const { doHash, doHashValidation, hmacProcess } = require('../utils/hashing');
 const jwt = require('jsonwebtoken');
@@ -143,7 +143,7 @@ class AuthService {
             }
 
             // 2. validation
-            const { error } = this.changePasswordSchema.validate({ oldPassword, newPassword });
+            const { error } = changePasswordSchema .validate({ oldPassword, newPassword });
             if (error) {
                 return { status: 401, success: false, message: error.details[0].message };
             }

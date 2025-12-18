@@ -6,6 +6,7 @@ const cookieParser = require('cookie-parser');
 const mongoose = require('mongoose');
 const authRouter = require('./routers/authRouter');
 const postsRouter = require('./routers/postsRouter');
+const tradeRouter = require('./routers/tradeRoutes');
 
 const app = express(); // Instance of express
 app.use(
@@ -25,6 +26,7 @@ mongoose.connect(process.env.MONGO_URI).then(() =>{
 
 app.use('/api/auth',authRouter)
 app.use('/api/posts',postsRouter);
+app.use('/api/trade',tradeRouter);
 
 app.get('/', (req,res)=>{
     res.json({msg:"Hello from the server"})
